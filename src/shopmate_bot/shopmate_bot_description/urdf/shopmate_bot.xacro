@@ -1,0 +1,179 @@
+<?xml version="1.0" ?>
+<robot name="shopmate_bot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="$(find shopmate_bot_description)/urdf/materials.xacro" />
+    <xacro:include filename="$(find shopmate_bot_description)/urdf/shopmate_bot.trans" />
+
+    <gazebo>
+        <plugin filename="libgz_ros2_control.so" name="gz::ros2::control::GazeboRos2Control">
+            <parameters>$(find shopmate_bot_description)/config/shopmate_bot_controllers.yaml</parameters>
+        </plugin>
+    </gazebo>
+
+    <link name="base_footprint" />
+    
+    <link name="base_link">
+        <inertial>
+            <origin xyz="-0.000502 -0.029045 0.318721" rpy="0 0 0"/>
+            <mass value="326.918"/>
+            <inertia ixx="31.637" iyy="28.197" izz="20.348" ixy="-0.0327" iyz="3.602" ixz="0.044"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="file://$(find shopmate_bot_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="orange"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="file://$(find shopmate_bot_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="right_wheel_link_1">
+        <inertial>
+            <origin xyz="0.01 0 0" rpy="0 0 0"/>
+            <mass value="1.233"/>
+            <inertia ixx="0.001541" iyy="0.000812" izz="0.000812" ixy="0" iyz="0" ixz="0"/>
+        </inertial>
+        <visual>
+            <origin xyz="-0.26 0 -0.05" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="file://$(find shopmate_bot_description)/meshes/right_wheel_link_1.stl" scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="silver"/>
+        </visual>
+        <collision>
+            <origin xyz="-0.26 0 -0.05" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="file://$(find shopmate_bot_description)/meshes/right_wheel_link_1.stl" scale="0.001 0.001 0.001"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="left_wheel_link_1">
+        <inertial>
+            <origin xyz="-0.01 0 0" rpy="0 0 0"/>
+            <mass value="1.233"/>
+            <inertia ixx="0.001541" iyy="0.000812" izz="0.000812" ixy="0" iyz="0" ixz="0"/>
+        </inertial>
+        <visual>
+            <origin xyz="0.26 0 -0.05" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="file://$(find shopmate_bot_description)/meshes/left_wheel_link_1.stl" scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="silver"/>
+        </visual>
+        <collision>
+            <origin xyz="0.26 0 -0.05" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="file://$(find shopmate_bot_description)/meshes/left_wheel_link_1.stl" scale="0.001 0.001 0.001"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="lidar_link_1">
+        <inertial>
+            <origin xyz="0 0 0.01" rpy="0 0 0"/>
+            <mass value="0.998"/>
+            <inertia ixx="0.000539" iyy="0.000539" izz="0.001011" ixy="0" iyz="0" ixz="0"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0.3 -0.24" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="file://$(find shopmate_bot_description)/meshes/lidar_link_1.stl" scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0.3 -0.24" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="file://$(find shopmate_bot_description)/meshes/lidar_link_1.stl" scale="0.001 0.001 0.001"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="caster_front_1">
+        <inertial>
+            <origin xyz="0 -0.0049 -0.0195" rpy="0 0 0"/>
+            <mass value="0.381"/>
+            <inertia ixx="8.7e-05" iyy="8.7e-05" izz="7.1e-05" ixy="0" iyz="0" ixz="0"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0.243787 -0.04529" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="file://$(find shopmate_bot_description)/meshes/caster_front_1.stl" scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="silver"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0.243787 -0.04529" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="file://$(find shopmate_bot_description)/meshes/caster_front_1.stl" scale="0.001 0.001 0.001"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="caster_rear_1">
+        <inertial>
+            <origin xyz="0 0.0049 -0.0195" rpy="0 0 0"/>
+            <mass value="0.381"/>
+            <inertia ixx="8.7e-05" iyy="8.7e-05" izz="7.1e-05" ixy="0" iyz="0" ixz="0"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 -0.243787 -0.04529" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="file://$(find shopmate_bot_description)/meshes/caster_rear_1.stl" scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="silver"/>
+        </visual>
+        <collision>
+            <origin xyz="0 -0.243787 -0.04529" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="file://$(find shopmate_bot_description)/meshes/caster_rear_1.stl" scale="0.001 0.001 0.001"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="base_joint" type="fixed">
+        <parent link="base_footprint" />
+        <child link="base_link" />
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <joint name="base_right_wheel_joint" type="continuous">
+        <origin xyz="0.26 0.0 0.05" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="right_wheel_link_1"/>
+        <axis xyz="1.0 0.0 0.0"/>
+    </joint>
+
+    <joint name="base_left_wheel_joint" type="continuous">
+        <origin xyz="-0.26 0.0 0.05" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="left_wheel_link_1"/>
+        <axis xyz="-1.0 0.0 0.0"/>
+    </joint>
+
+    <joint name="base_lidar_joint" type="fixed">
+        <origin xyz="0.0 -0.3 0.24" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="lidar_link_1"/>
+    </joint>
+
+    <joint name="base_caster_front_joint" type="fixed">
+        <origin xyz="0.0 -0.243787 0.04529" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="caster_front_1"/>
+    </joint>
+
+    <joint name="base_caster_rear_joint" type="fixed">
+        <origin xyz="0.0 0.243787 0.04529" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="caster_rear_1"/>
+    </joint>
+
+</robot>
